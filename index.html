@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>これ何の説明？</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-start">
+
+<main>
+  <!-- スタート画面 -->
+  <section id="startScreen" class="card">
+    <h1 class="title">これ何の説明？</h1>
+
+    <!-- 中断セッションの再開パネル -->
+    <div id="resumePanel" class="warn" style="display:none">
+      中断中のセッションがあります。どうしますか？<br>
+      <span class="muted">カテゴリ：<span id="resumeCat">-</span> ／ 進捗：<span id="resumeProg">0/10</span></span>
+      <div class="row" style="margin-top:8px">
+        <button id="btnResume" class="pill primary">▶ 再開する</button>
+        <button id="btnRestart" class="pill">🗑 削除</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="grow">
+        <label>カテゴリ（任意・自由入力）<br>
+          <input id="freeCat" class="grow" type="text" placeholder="例：アメリカの文学 / 日本の映画">
+        </label>
+      </div>
+    </div>
+
+    <div id="catWarn" class="warn" style="display:none">
+      入力されたカテゴリが見つかりませんでした。<br>
+      <button id="btnIgnoreCat" class="pill" style="margin-top:8px">警告を無視して開始（カテゴリなし）</button>
+    </div>
+
+    <div class="row" style="align-items:center;margin-top:6px">
+      <button id="btnStart" class="pill primary">▶ スタート</button>
+      <span class="badge">出典：Wikipedia（CC BY-SA 4.0）を加工表示</span>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- 過去のプレイ記録（10問ごと） -->
+    <div class="score" id="sessionHistory">
+      <div><strong>過去のプレイ記録（10問ごと）</strong></div>
+      <ul id="historyList" style="margin:8px 0 0 1em; padding:0;"></ul>
+      <div style="margin-top:10px;">
+        <button id="btnClearHistory">履歴をすべて削除</button>
+      </div>
+    </div>
+
+    <div id="scoreBoxStart" style="display:none"></div>
+  </section>
+
+  <!-- プレイ画面 -->
+  <section id="playScreen" class="card" style="display:none">
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div>
+        <span class="badge">問 <span id="qNow">0</span> / 10</span>
+      </div>
+      <div>
+        <button id="btnHome" class="pill">⟵ トップへ戻る</button>
+        <button id="btnNext" class="pill">次の問題</button>
+        <button id="btnPause" class="pill" disabled>一時停止</button>
+        <span class="muted" id="status"></span>
+      </div>
+    </div>
+
+    <div id="catMsg" class="muted" style="min-height:1.2em"></div>
+
+    <!-- 固定高さの本文ビュー（自動スクロール追従） -->
+    <div id="maskedWrap">
+      <div id="masked" class="masked">
+        （ここに導入が徐々に表示されます。必要なら「続けて読む」で本文セクションを追記）
+      </div>
+    </div>
+
+    <!-- 10択（ヒントで5→2。無効はグレーアウトして残す） -->
+    <div id="easyBox" class="choices"></div>
+
+    <div class="row">
+      <button id="btnHint" class="pill">ヒント（5択へ）</button>
+      <button id="btnHint2" class="pill" disabled>さらにヒント（2択へ）</button>
+      <button id="btnReadMore">続けて読む</button>
+      <button id="btnGiveUp">ギブアップ</button>
+    </div>
+
+    <div id="hintArea" class="hintbox" style="display:none"></div>
+    <div id="result"></div>
+    <div id="credit" class="muted" style="margin-top:12px;display:none"></div>
+
+    <div id="scoreBox" style="display:none"></div>
+  </section>
+
+  <!-- リザルト画面 -->
+  <section id="resultScreen" class="card" style="display:none">
+    <h2 class="title">リザルト</h2>
+    <div class="score">
+      <div style="margin-bottom:8px;">
+        合計点：<span class="num" id="finalScore">0</span> 点（10問）
+      </div>
+      <div id="detailList" class="muted" style="white-space:pre-wrap;"></div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px;">
+      <button id="btnResultToHome" class="pill">トップへ</button>
+      <button id="btnResultPlayAgain" class="pill primary">同じ設定で続ける</button>
+    </div>
+  </section>
+</main>
+
+<footer class="muted" style="text-align:center;padding:24px 12px;border-top:1px solid var(--line)">
+  Licensed content from Wikipedia (CC BY-SA 4.0)。本文はタイトル伏せ字などの改変を含みます。
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

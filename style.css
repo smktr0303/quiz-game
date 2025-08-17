@@ -1,0 +1,136 @@
+:root{
+  --bg:#0f172a; --panel:#0b1226cc; --card:#0b1226e6;
+  --muted:#9aa3b2; --accent:#22c55e; --accent-2:#38bdf8;
+  --line:#1e293b; --btn:#111827; --btn-bd:#334155; --btn-hover:#0b1226;
+  --ok:#10b981; --ng:#ef4444; --disabled:#1b2438;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:#e5e7eb;
+  font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans JP",sans-serif;
+  line-height:1.7;
+  background-color:#0b1226;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+.bg-start { background-image: url('start_background.png'); }
+.bg-play  { background-image: url('play_background.png'); }
+
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.grow{flex:1 1 260px}
+.title{margin:6px 0 12px 0;font-size:1.6rem}
+label{font-size:.95rem;color:#cbd5e1}
+input[type="text"]{width:100%;background:#0a1020;color:#e5e7eb;border:1px solid var(--btn-bd);border-radius:12px;padding:10px 12px;outline:none}
+.muted{color:var(--muted);font-size:.92rem}
+.sep{height:1px;background:var(--line);margin:12px 0}
+
+/* 本文ビュー：固定高さ・スクロール・追従 */
+#maskedWrap{
+  height:260px; /* ←高さ固定：ここを調整してOK */
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#0a1020;
+  padding:10px 12px;
+}
+.masked{font-size:1.05rem;white-space:pre-wrap}
+
+/* ボタン類 */
+button{
+  background:linear-gradient(180deg,#0f172a,#0b1226);
+  color:#e5e7eb;border:1px solid var(--btn-bd);
+  border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s ease
+}
+button:hover{transform:translateY(-1px);background:var(--btn-hover)}
+button:disabled{opacity:.8;cursor:default;transform:none}
+
+/* ピル */
+.pill{border-radius:9999px;padding:.45rem 1rem;font-weight:700;letter-spacing:.02em}
+.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041013;border:none}
+.primary:hover{filter:brightness(1.05)}
+
+/* 選択肢ボタン（常時10個の枠を維持） */
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.choice{
+  min-width:220px;
+  background:#0e1530;
+  border:1px solid #2b3550;
+  box-shadow:0 0 0 0 rgba(255,255,255,0);
+  outline:none;
+}
+.choice:hover,
+.choice:focus-visible{
+  box-shadow:0 0 0 2px rgba(255,255,255,.5), 0 0 24px rgba(255,255,255,.15);
+}
+
+/* 無効（グレーアウトして残す） */
+.choice.dim, .choice:disabled{
+  background:var(--disabled);
+  border-color:#3a4664;
+  color:#9aa3b2;
+  box-shadow:none;
+}
+
+/* 回答結果の発光（正解/不正解) */
+@keyframes glowGreen { 0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.9),0 0 20px rgba(16,185,129,.6);} 50%{box-shadow:0 0 0 2px rgba(16,185,129,.6),0 0 10px rgba(16,185,129,.3);} }
+@keyframes glowRed   { 0%,100%{box-shadow:0 0 0 2px rgba(239,68,68,.9), 0 0 20px rgba(239,68,68,.6);} 50%{box-shadow:0 0 0 2px rgba(239,68,68,.6), 0 0 10px rgba(239,68,68,.3);} }
+
+.choice.correct{
+  border-color:#34d399 !important;
+  animation:glowGreen 1.2s ease-in-out 2;
+}
+.choice.wrong{
+  border-color:#ef4444 !important;
+  animation:glowRed 1.2s ease-in-out 2;
+}
+
+/* ヒント表示 */
+.hintbox{padding:10px 12px;border-left:4px solid var(--accent-2);border-radius:10px;background:rgba(56,189,248,.08)}
+
+/* 情報パネル・バッジ */
+.score{background:#0a1020;border:1px solid var(--btn-bd);border-radius:14px;padding:10px 12px}
+.score .num{font-weight:800;color:#fff}
+.badge{display:inline-block;font-size:.75rem;padding:.15rem .5rem;border:1px solid var(--btn-bd);border-radius:9999px;background:#081022;color:#cbd5e1}
+.warn{padding:10px 12px;border:1px solid #fbbf24;background:#31280c;color:#fde68a;border-radius:12px}
+
+/* 正解の場所をうっすら知らせる控えめな発光 */
+.choice.reveal-correct{
+  border-color:#34d399;
+  box-shadow:0 0 0 2px rgba(52,211,153,.35), 0 0 14px rgba(52,211,153,.15);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+/* リザルト見栄え向上 */
+#resultScreen .title{
+  background: linear-gradient(90deg,#22c55e,#38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.result-badge{
+  display:inline-block;
+  margin-left:.5rem;
+  padding:.15rem .5rem;
+  border-radius:9999px;
+  border:1px solid #2b3550;
+  background: #0e1530;
+  font-size:.8rem;
+  color:#cde9ff;
+}
+
+/* 合計のサマリー行をカード風に */
+#finalScoreWrap{
+  background:rgba(56,189,248,.08);
+  border:1px solid #2b3550;
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:10px;
+}
+
+/* 正解/不正解ピル（明細で使う場合） */
+.pill-ok{ display:inline-block; padding:.05rem .4rem; border-radius:9999px; background:rgba(16,185,129,.2); color:#a7f3d0; border:1px solid rgba(16,185,129,.35); margin-right:.4rem;}
+.pill-ng{ display:inline-block; padding:.05rem .4rem; border-radius:9999px; background:rgba(239,68,68,.2); color:#fecaca; border:1px solid rgba(239,68,68,.35); margin-right:.4rem;}
